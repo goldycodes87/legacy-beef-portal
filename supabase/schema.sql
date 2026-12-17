@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS customers (
   state                          text,
   zip                            text,
   archived_at                    timestamp with time zone,
-  stripe_customer_id             text   -- retired; Stripe is no longer used
+  stripe_customer_id             text,  -- retired; Stripe is no longer used
+  referral_source                text   -- how they found the ranch, per Taylor
 );
 
 ALTER TABLE customers ADD CONSTRAINT customers_pkey PRIMARY KEY (id);
@@ -360,7 +361,8 @@ CREATE TABLE IF NOT EXISTS waitlist (
   status                         text NOT NULL DEFAULT 'waiting'::text,
   notified_at                    timestamp with time zone,
   expires_at                     timestamp with time zone,
-  created_at                     timestamp with time zone DEFAULT now()
+  created_at                     timestamp with time zone DEFAULT now(),
+  referral_source                text   -- how they found the ranch, per Taylor
 );
 
 ALTER TABLE waitlist ADD CONSTRAINT waitlist_pkey PRIMARY KEY (id);
