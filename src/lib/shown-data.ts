@@ -35,6 +35,14 @@ const WEIGHT_RANGE: Record<SizeOffer['size'], [number, number]> = {
   quarter: [163, 195],
 };
 
+// Take-home boxed beef. Whole and half are the ~50%-of-hanging estimate;
+// the quarter is Grant's number for the House Cut: 80–90 lbs, half of it ground.
+const BOXED_RANGE: Record<SizeOffer['size'], [number, number]> = {
+  whole: [325, 390],
+  half: [165, 195],
+  quarter: [80, 90],
+};
+
 export async function getShownPrices(): Promise<ShownPrices> {
   try {
     const config = await getConfig();
@@ -60,7 +68,6 @@ function buildSizes(
     const pricePerLb = getPricePerLb(config, size, representative);
     const [lo, hi] = WEIGHT_RANGE[size];
     const roundTo50 = (n: number) => Math.round(n / 50) * 50;
-    const roundTo5 = (n: number) => Math.round(n / 5) * 5;
     return {
       size,
       label: LABEL[size],
@@ -69,8 +76,8 @@ function buildSizes(
       spotsRemaining: spots(size),
       estLow: roundTo50(lo * pricePerLb),
       estHigh: roundTo50(hi * pricePerLb),
-      boxedLow: roundTo5(lo * 0.5),
-      boxedHigh: roundTo5(hi * 0.5),
+      boxedLow: BOXED_RANGE[size][0],
+      boxedHigh: BOXED_RANGE[size][1],
     };
   });
 }

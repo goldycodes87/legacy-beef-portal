@@ -23,6 +23,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const requested = request.nextUrl.searchParams.get('to');
   const destination =
     requested === 'account' ? '/account' :
+    // Taylor's returning-caller fast pass: signed in, straight to "same as last time".
+    requested === 'reorder' ? '/reorder' :
     session.status === 'beef_ready' ? `/session/${session.id}/pickup` :
     (session.status === 'locked' && session.hanging_weight_lbs && !session.balance_paid) ? `/session/${session.id}/balance` :
     session.status === 'locked' ? `/session/${session.id}/review` :

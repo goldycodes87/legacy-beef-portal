@@ -5,7 +5,7 @@ import { useState } from 'react';
 const QUESTIONS: { q: string; a: string; link?: { href: string; label: string }; video?: boolean }[] = [
   {
     q: 'What comes in a quarter beef?',
-    a: 'Every quarter is cut to our Legacy House Cut — roughly 85 to 100 pounds of boxed beef: about 22 steaks (ribeyes, T-bones, top sirloins and chuck steaks), half a brisket, short ribs, skirt and flank steak, 40 to 50 one-pound packs of 85/15 ground beef, and soup bones.',
+    a: 'Every quarter is cut to our Legacy House Cut — 80 to 90 pounds of boxed beef: about 22 steaks (ribeyes, T-bones, top sirloins and chuck steaks), half a brisket, short ribs, skirt and flank steak, soup bones, and 40 to 45 one-pound packs of 85/15 ground beef — about half your beef.',
     link: { href: '/quarter', label: 'See the full breakdown →' },
   },
   {
