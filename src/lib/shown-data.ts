@@ -111,6 +111,8 @@ export async function getHomeOffer(): Promise<HomeOffer> {
         .from('animals')
         .select('animal_type, butcher_date, total_animals, units_used')
         .eq('status', 'available')
+        // Quiet-launch dates are waitlist-only until Grant publishes them.
+        .eq('quiet', false)
         .gte('butcher_date', today)
         .order('butcher_date', { ascending: true }),
       getConfig(),

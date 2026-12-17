@@ -111,27 +111,15 @@ export default async function SessionStatusPage({ params }: PageProps) {
               Your Beef is Ready for Pickup!
             </h2>
             <p className="text-green-700 text-sm mb-3">
-              Head to our pickup location to collect your order.
+              Schedule your pickup time below — the ranch address and directions
+              come with your pickup confirmation.
             </p>
-            <div className="bg-white border border-green-200 rounded-xl px-4 py-3 text-left">
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                Pickup Address
-              </p>
-              <p className="text-gray-900 font-semibold text-sm">
-                6105 Burgess Rd
-              </p>
-              <p className="text-gray-700 text-sm">
-                Colorado Springs, CO 80908
-              </p>
-              <a
-                href="https://maps.google.com/?q=6105+Burgess+Rd,+Colorado+Springs,+CO+80908"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand-green text-sm underline mt-2 inline-block"
-              >
-                Get Directions →
-              </a>
-            </div>
+            <Link
+              href={`/session/${session.id}/pickup`}
+              className="inline-block bg-brand-green text-white font-semibold text-sm rounded-xl px-5 py-3"
+            >
+              Schedule My Pickup →
+            </Link>
           </div>
         )}
 

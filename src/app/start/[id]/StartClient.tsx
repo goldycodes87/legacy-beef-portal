@@ -12,6 +12,9 @@ export default function StartClient({
 
   useEffect(() => {
     try {
+      // Fast-pass cookie: quiet-launch butcher dates show in the funnel only
+      // for people who arrived through a personal start link.
+      document.cookie = `llc_fastpass=1; path=/; max-age=${30 * 24 * 60 * 60}; samesite=lax; secure`;
       if (prefill) {
         sessionStorage.setItem('prospectCustomerId', prefill.id);
         if (prefill.first) sessionStorage.setItem('customerFirstName', prefill.first);

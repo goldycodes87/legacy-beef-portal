@@ -13,6 +13,7 @@ from the live database after a change rather than editing it by hand.
 | `20260824b_schema_cleanup.sql` | Cut-sheet unique constraint, missing indexes, RLS policies, `deposit_amount` widened to numeric, dead Chet-VPS tables moved to `graveyard` |
 | `20260824c_remove_legacy_flat_price_keys.sql` | Removed `price_whole` / `price_half` / `price_quarter`. Settings never wrote them, so they froze at the old prices while the marketing pages read them — customers were quoted a price checkout did not charge |
 | `20261217_referral_source.sql` | `referral_source` on `customers` and `waitlist` — how the person found the ranch, captured by Taylor (the voice receptionist) on the phone |
+| `20261217b_quiet_launch.sql` | `animals.quiet` — a butcher date hidden from the homepage, funnel and public availability (books only via personal start/reorder links) until published; the waitlist's head start |
 
 ## Schemas other than `public`
 

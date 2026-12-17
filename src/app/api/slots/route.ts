@@ -52,12 +52,19 @@ export async function GET(request: NextRequest) {
     // Fetch animals, deposit config, and price config in parallel
     let query = supabaseAdmin
       .from('animals')
-      .select('id, name, animal_type, butcher_date, estimated_ready_date, status, price_per_lb, hanging_weight_lbs, total_animals, units_used, wagyu_active')
+      .select('id, name, animal_type, butcher_date, estimated_ready_date, status, price_per_lb, hanging_weight_lbs, total_animals, units_used, wagyu_active, quiet')
       .eq('status', 'available')
       // Only dates still ahead. A past date stays "available" until it is
       // archived, so a cancelled share on it was offered to new buyers.
       .gt('butcher_date', ranchNow().date)
       .order('butcher_date', { ascending: true });
+
+    // Quiet-launch dates are visible only to people who arrived through a
+    // personal start link (the fast-pass cookie) — the waitlist's head start.
+    const fastPass = Boolean(request.cookies.get('llc_fastpass')?.value);
+    if (!fastPass) {
+      query = query.eq('quiet', false);
+    }
 
     // Filter by animal type unless user has no preference
     if (animalType && animalType !== 'no_preference') {

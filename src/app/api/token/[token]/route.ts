@@ -38,5 +38,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     httpOnly: true, secure: true, sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 90, path: '/',
   });
+  // Signed-in customers also get the fast pass: quiet-launch butcher dates
+  // show for them in the funnel (e.g. a reorder during a waitlist head start).
+  response.cookies.set('llc_fastpass', '1', {
+    secure: true, sameSite: 'lax',
+    maxAge: 60 * 60 * 24 * 30, path: '/',
+  });
   return response;
 }

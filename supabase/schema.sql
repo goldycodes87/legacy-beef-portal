@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS animals (
   id                             uuid NOT NULL DEFAULT uuid_generate_v4(),
   name                           text NOT NULL,
   type                           text NOT NULL,
+  quiet                          boolean NOT NULL DEFAULT false,  -- waitlist-only until published
   butcher_date                   date,
   estimated_ready_date           date,
   status                         text NOT NULL DEFAULT 'pending'::text,

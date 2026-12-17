@@ -11,6 +11,11 @@ export async function GET(request: NextRequest) {
     .select('total_animals, units_used')
     .eq('status', 'available');
 
+  // Quiet-launch dates count only for fast-pass visitors (waitlist head start).
+  if (!request.cookies.get('llc_fastpass')?.value) {
+    query = query.eq('quiet', false);
+  }
+
   if (animalType !== 'no_preference') {
     query = query.eq('animal_type', animalType);
   }
